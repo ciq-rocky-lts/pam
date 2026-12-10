@@ -3,7 +3,7 @@
 Summary: An extensible library which provides authentication for applications
 Name: pam
 Version: 1.5.1
-Release: 25%{?dist}
+Release: 25.1%{?dist}
 # The library is BSD licensed with option to relicense as GPLv2+
 # - this option is redundant as the BSD license allows that anyway.
 # pam_timestamp, pam_loginuid, and pam_console modules are GPLv2+.
@@ -79,6 +79,8 @@ Patch24: pam-1.5.1-pam-access-resolve-ip.patch
 Patch25: pam-1.5.1-pam-inline-pam-asprintf.patch
 # Available upstream
 Patch26: pam-1.5.1-pam-namespace-rebase.patch
+# CVE-2025-8941
+Patch27: pam-1.5.1-CVE-2025-8941.patch
 
 %global _pamlibdir %{_libdir}
 %global _moduledir %{_libdir}/security
@@ -187,6 +189,7 @@ cp %{SOURCE18} .
 %patch24 -p1 -b .pam-access-resolve-ip
 %patch25 -p1 -b .pam-inline-pam-asprintf
 %patch26 -p1 -b .pam-namespace-rebase
+%patch27 -p1 -b .CVE-2025-8941
 
 autoreconf -i
 
@@ -442,6 +445,9 @@ done
 %doc doc/sag/*.txt doc/sag/html
 
 %changelog
+* Sat Nov 21 2026 pmp <packager@ciq.com> - 1.5.1-25.1
+- Fix CVE-2025-8941
+
 * Mon Jun 16 2025 Iker Pedrosa <ipedrosa@redhat.com> - 1.5.1-25
 - pam_namespace: fix potential privilege escalation.
   Resolves: CVE-2025-6020 and RHEL-96729
