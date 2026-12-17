@@ -3,7 +3,7 @@
 Summary: An extensible library which provides authentication for applications
 Name: pam
 Version: 1.1.8
-Release: 23%{?dist}.1
+Release: 23.1%{?dist}.1
 # The library is BSD licensed with option to relicense as GPLv2+
 # - this option is redundant as the BSD license allows that anyway.
 # pam_timestamp, pam_loginuid, and pam_console modules are GPLv2+.
@@ -114,6 +114,8 @@ Patch1006: pam-inline-pam-asprintf.patch
 Patch1007: pam-namespace-rebase.patch
 #pam_namespace: move size_t declaration outside for loop for C89 compatibility
 Patch1008: 0002-pam_namespace-c89-for-loop.patch
+# CVE-2025-8941
+Patch1009: pam-1.1.8-CVE-2025-8941.patch
 
 %define _pamlibdir %{_libdir}
 %define _moduledir %{_libdir}/security
@@ -230,6 +232,7 @@ mv pam-redhat-%{pam_redhat_version}/* modules
 %patch1006 -p1 -b .CVE-2025-6020
 %patch1007 -p1 -b .CVE-2025-6020
 %patch1008 -p1 -b .c89-for-loop
+%patch1009 -p1 -b .CVE-2025-8941
 
 %build
 autoreconf -i
@@ -478,6 +481,9 @@ fi
 %doc doc/adg/*.txt doc/adg/html
 
 %changelog
+* Tue Nov 17 2026 pmp <packager@ciq.com> - 1.1.8-23.1.1
+- Fix CVE-2025-8941
+
 * Thu Aug 07 2025 Anmol Jain <ajain@ciq.com> 1.1.8-23.1
 - Fix CVE-2025-6020
 
